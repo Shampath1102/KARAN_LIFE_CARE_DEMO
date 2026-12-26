@@ -359,10 +359,18 @@ export const SyncAndBackupView: React.FC<SyncAndBackupViewProps> = ({
         };
       case 'delete-cloud':
         return {
-          title: `Delete ${DRIVE_SYNC_FILENAME} from Google Drive?`,
-          description: 'This permanently deletes the cloud sync file from your Google Drive. Local data on this device will remain untouched.',
-          confirmLabel: 'Delete from Drive',
+          title: `Warning: Delete ${DRIVE_SYNC_FILENAME} from Google Drive?`,
+          description:
+            'This action permanently deletes your shared cloud backup file from Google Drive. You will lose cloud history and other devices will no longer be able to pull or merge from it.',
+          details: [
+            `Cloud file to delete: ${DRIVE_SYNC_FILENAME} (cannot be undone from this app)`,
+            'Any unsynced changes only stored in Google Drive will be permanently lost.',
+            'Local records currently on this device will remain untouched.',
+            'Recommended: Download a Backup PDF, CSV, or .JSON file before proceeding.',
+          ],
+          confirmLabel: 'Permanently Delete Cloud File',
           tone: 'danger' as const,
+          requireConfirmText: 'DELETE CLOUD FILE',
         };
       case 'reset-empty':
         return {
@@ -901,6 +909,7 @@ export const SyncAndBackupView: React.FC<SyncAndBackupViewProps> = ({
         details={modalCfg?.details}
         confirmLabel={modalCfg?.confirmLabel}
         tone={modalCfg?.tone}
+        requireConfirmText={modalCfg?.requireConfirmText}
         onCancel={() => setPendingAction(null)}
         onConfirm={executePendingAction}
       />
